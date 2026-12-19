@@ -4,63 +4,64 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 public final class ChromaHudScreen extends Screen {
-    private static final int PANEL=0xF0181722, CARD=0xFF242331, MUTED=0xFFAAA8B8, WHITE=0xFFF7F5FF;
-    public ChromaHudScreen(){ super(Component.literal("CHROMA HUD")); }
-
-    @Override protected void init() {
-        int panelW=Math.min(760,this.width-32), left=(this.width-panelW)/2;
-        int top=Math.max(24,(this.height-440)/2);
-        int side=190, right=left+side+24, contentW=panelW-side-44;
-        addRenderableWidget(Button.builder(Component.literal("Tema: "+ChromaConfig.theme().displayName()+"  ›"),b->{
-            ChromaConfig.setTheme(ChromaConfig.theme().next()); b.setMessage(Component.literal("Tema: "+ChromaConfig.theme().displayName()+"  ›"));
-        }).bounds(right,top+74,contentW,26).build());
-        addRenderableWidget(Button.builder(Component.literal("Intensidad: "+(ChromaConfig.softColors()?"Suave":"Intensa")),b->{
-            ChromaConfig.setSoftColors(!ChromaConfig.softColors()); b.setMessage(Component.literal("Intensidad: "+(ChromaConfig.softColors()?"Suave":"Intensa")));
-        }).bounds(right,top+110,contentW,26).build());
-        addRenderableWidget(Button.builder(toggle("Manzanas",ChromaConfig.apples()),b->{ChromaConfig.setApples(!ChromaConfig.apples());b.setMessage(toggle("Manzanas",ChromaConfig.apples()));}).bounds(right,top+190,contentW,26).build());
-        addRenderableWidget(Button.builder(toggle("Tótems",ChromaConfig.totems()),b->{ChromaConfig.setTotems(!ChromaConfig.totems());b.setMessage(toggle("Tótems",ChromaConfig.totems()));}).bounds(right,top+226,contentW,26).build());
-        addRenderableWidget(Button.builder(toggle("Cristales",ChromaConfig.crystals()),b->{ChromaConfig.setCrystals(!ChromaConfig.crystals());b.setMessage(toggle("Cristales",ChromaConfig.crystals()));}).bounds(right,top+262,contentW,26).build());
-        addRenderableWidget(Button.builder(toggle("Perlas",ChromaConfig.pearls()),b->{ChromaConfig.setPearls(!ChromaConfig.pearls());b.setMessage(toggle("Perlas",ChromaConfig.pearls()));}).bounds(right,top+298,contentW,26).build());
-        addRenderableWidget(Button.builder(Component.literal("Sonido crítico: "+soundName()),b->{ChromaConfig.cycleCritSound();b.setMessage(Component.literal("Sonido crítico: "+soundName()));}).bounds(right,top+350,contentW,26).build());
-        addRenderableWidget(Button.builder(Component.literal("HUD: "+(ChromaConfig.showHud()?"ACTIVADO":"DESACTIVADO")),b->{ChromaConfig.setShowHud(!ChromaConfig.showHud());b.setMessage(Component.literal("HUD: "+(ChromaConfig.showHud()?"ACTIVADO":"DESACTIVADO")));}).bounds(left+24,top+380,side-42,26).build());
-        addRenderableWidget(Button.builder(Component.literal("CERRAR"),b->onClose()).bounds(this.width/2-55,top+416,110,24).build());
+    private static final int PANEL=0xF0141520, CARD=0xFF202331, CARD2=0xFF292D3D, MUTED=0xFF9BA4B8, WHITE=0xFFF4F6FF;
+    public ChromaHudScreen(){super(Component.literal("CHROMA HUD 2.0"));}
+    @Override protected void init(){
+        int w=Math.min(820,this.width-28), x=(this.width-w)/2, y=Math.max(18,(this.height-490)/2);
+        int right=x+260, rw=w-284;
+        addRenderableWidget(Button.builder(Component.literal("TEMA  ‹  "+ChromaConfig.theme().displayName()+"  ›"),b->{ChromaConfig.setTheme(ChromaConfig.theme().next());b.setMessage(Component.literal("TEMA  ‹  "+ChromaConfig.theme().displayName()+"  ›"));}).bounds(right,y+82,rw,28).build());
+        addRenderableWidget(Button.builder(Component.literal("INTENSIDAD: "+(ChromaConfig.softColors()?"SUAVE":"INTENSA")),b->{ChromaConfig.setSoftColors(!ChromaConfig.softColors());b.setMessage(Component.literal("INTENSIDAD: "+(ChromaConfig.softColors()?"SUAVE":"INTENSA")));}).bounds(right,y+118,rw,28).build());
+        addRenderableWidget(toggle("HUD / INTERFAZ",ChromaConfig.showHud(),v->ChromaConfig.setShowHud(v),right,y+164,rw));
+        addRenderableWidget(toggle("BARRAS: VIDA · ARMADURA · HAMBRE",ChromaConfig.statusBars(),v->ChromaConfig.setStatusBars(v),right,y+200,rw));
+        addRenderableWidget(toggle("MANZANAS DORADAS",ChromaConfig.apples(),v->ChromaConfig.setApples(v),right,y+236,rw));
+        addRenderableWidget(toggle("TÓTEMS",ChromaConfig.totems(),v->ChromaConfig.setTotems(v),right,y+272,rw));
+        addRenderableWidget(toggle("CRISTALES",ChromaConfig.crystals(),v->ChromaConfig.setCrystals(v),right,y+308,rw));
+        addRenderableWidget(toggle("PERLAS",ChromaConfig.pearls(),v->ChromaConfig.setPearls(v),right,y+344,rw));
+        addRenderableWidget(toggle("ESCUDOS",ChromaConfig.shields(),v->ChromaConfig.setShields(v),right,y+380,rw));
+        addRenderableWidget(toggle("ARCOS Y BALLESTAS",ChromaConfig.bows(),v->ChromaConfig.setBows(v),right,y+416,rw));
+        addRenderableWidget(Button.builder(Component.literal("SONIDO DE CRÍTICO: "+soundName()),b->{ChromaConfig.cycleCritSound();b.setMessage(Component.literal("SONIDO DE CRÍTICO: "+soundName()));}).bounds(x+18,y+430,224,28).build());
+        addRenderableWidget(Button.builder(Component.literal("CERRAR"),b->onClose()).bounds(this.width/2-55,y+466,110,24).build());
     }
-    private static int contentCenter(int width,int side){ return (width-side-44)/2; }
-    private static Component toggle(String name,boolean on){return Component.literal(name+"     "+(on?"● ACTIVADO":"○ DESACTIVADO"));}
-    private static String soundName(){return switch(ChromaConfig.critSound()){case "ORBITAL"->"Orbital";case "SOFT"->"Suave";case "OFF"->"Desactivado";default->"Clásico";};}
-
-    @Override public void extractRenderState(GuiGraphicsExtractor g,int mouseX,int mouseY,float partialTick){
-        super.extractRenderState(g,mouseX,mouseY,partialTick);
-        int w=Math.min(760,this.width-32),x=(this.width-w)/2,y=Math.max(24,(this.height-440)/2),side=190;
-        g.fill(x,y,x+w,y+450,PANEL);
-        g.fill(x,y,x+w,y+3,ChromaConfig.displayColor());
-        g.fill(x+14,y+14,x+side+8,y+366,CARD);
-        g.fill(x+side+18,y+14,x+w-14,y+366,CARD);
-        g.centeredText(font,Component.literal("CHROMA"),x+side/2+11,y+36,WHITE);
-        g.centeredText(font,Component.literal("HUD  1.1"),x+side/2+11,y+54,ChromaConfig.displayColor());
-        g.centeredText(font,Component.literal("PERSONALIZACIÓN"),x+side/2+11,y+92,MUTED);
-        g.centeredText(font,Component.literal("ELEMENTOS PvP"),x+side/2+11,y+122,WHITE);
-        g.centeredText(font,Component.literal("SONIDO"),x+side/2+11,y+334,MUTED);
-        int rx=x+side+32;
-        g.centeredText(font,Component.literal("APARIENCIA"),rx+contentCenter(w,side),y+27,ChromaConfig.displayColor());
-        g.centeredText(font,Component.literal("Elige un tema y ajusta su intensidad."),rx+contentCenter(w,side),y+53,MUTED);
-        g.centeredText(font,Component.literal("OBJETOS — VISTA PREVIA"),rx+contentCenter(w,side),y+158,ChromaConfig.displayColor());
-        String[] names={"MANZANA","TÓTEM","CRISTAL","PERLA"};
-        int[] colors={0xFFFFB33D,0xFFFFD75E,0xFFB88CFF,0xFFB8E9FF};
-        int gap=8, cardW=(w-side-66-gap*3)/4, cy=y+184;
-        for(int i=0;i<4;i++){
-            int cx=rx+i*(cardW+gap);
-            g.fill(cx,cy,cx+cardW,cy+112,0xFF302E40);
-            g.fill(cx,cy,cx+cardW,cy+3,colors[i]);
-            g.fill(cx+cardW/2-15,cy+18,cx+cardW/2+15,cy+48,colors[i]);
-            g.fill(cx+cardW/2-10,cy+23,cx+cardW/2+10,cy+43,0xFF262431);
-            g.centeredText(font,Component.literal(names[i]),cx+cardW/2,cy+62,WHITE);
-            g.centeredText(font,Component.literal("PREVIEW"),cx+cardW/2,cy+82,MUTED);
-        }
-        g.centeredText(font,Component.literal("Activa o desactiva cada objeto por separado."),rx+contentCenter(w,side),y+310,MUTED);
-        g.centeredText(font,Component.literal("SONIDO DE CRÍTICO"),rx+contentCenter(w,side),y+338,ChromaConfig.displayColor());
-        g.centeredText(font,Component.literal("CHROMA HUD  •  Fabric 1.21+  •  Right Shift"),this.width/2,y+436,MUTED);
+    private interface Change{void set(boolean value);}
+    private Button toggle(String name,boolean value,Change change,int x,int y,int w){
+        return Button.builder(label(name,value),b->{boolean next=!valueOf(b.getMessage().getString());change.set(next);b.setMessage(label(name,next));}).bounds(x,y,w,27).build();
+    }
+    private boolean valueOf(String s){return s.contains("ACTIVADO");}
+    private Component label(String n,boolean on){return Component.literal(n+"     "+(on?"● ACTIVADO":"○ DESACTIVADO"));}
+    private String soundName(){return switch(ChromaConfig.critSound()){case "ORBITAL"->"ORBITAL";case "SOFT"->"SUAVE";case "OFF"->"DESACTIVADO";default->"CLÁSICO";};}
+    @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float pt){
+        super.extractRenderState(g,mx,my,pt);
+        int w=Math.min(820,this.width-28),x=(this.width-w)/2,y=Math.max(18,(this.height-490)/2),left=250;
+        g.fill(0,0,this.width,this.height,0x99080A12);
+        g.fill(x,y,x+w,y+494,PANEL);g.fill(x,y,x+w,y+3,ChromaConfig.displayColor());
+        g.fill(x+12,y+14,x+left,y+414,CARD);g.fill(x+left+10,y+14,x+w-12,y+414,CARD);
+        g.fill(x+20,y+24,x+26,y+72,ChromaConfig.displayColor());
+        g.centeredText(font,"CHROMA",x+132,y+35,WHITE);
+        g.centeredText(font,"HUD 2.0",x+132,y+55,ChromaConfig.displayColor());
+        g.centeredText(font,"PVP CUSTOMIZATION",x+132,y+104,MUTED);
+        g.centeredText(font,"12 COLOUR THEMES",x+132,y+136,WHITE);
+        g.centeredText(font,"LIVE ITEM PREVIEW",x+132,y+178,ChromaConfig.displayColor());
+        preview(g,new ItemStack(Items.GOLDEN_APPLE),"GOLDEN APPLE",x+30,y+204,0xFFFFB84A);
+        preview(g,new ItemStack(Items.TOTEM_OF_UNDYING),"TOTEM",x+138,y+204,0xFFFFD65C);
+        preview(g,new ItemStack(Items.END_CRYSTAL),"END CRYSTAL",x+30,y+300,0xFFB88CFF);
+        preview(g,new ItemStack(Items.ENDER_PEARL),"ENDER PEARL",x+138,y+300,0xFF75D9E8);
+        g.centeredText(font,"Los iconos son los objetos reales del juego.",x+132,y+398,MUTED);
+        int cx=x+left+10+(w-left-22)/2;
+        g.centeredText(font,"APARIENCIA Y ELEMENTOS",cx,y+35,ChromaConfig.displayColor());
+        g.centeredText(font,"Cada interruptor se guarda automáticamente.",cx,y+59,MUTED);
+        g.fill(x+18,y+424,x+242,y+460,CARD2);
+        g.centeredText(font,"AUDIO",x+130,y+438,WHITE);
+        g.centeredText(font,"Cambia el sonido de crítico",x+130,y+452,MUTED);
+        g.centeredText(font,"CHROMA HUD 2.0  •  RIGHT SHIFT",this.width/2,y+482,MUTED);
+    }
+    private void preview(GuiGraphicsExtractor g,ItemStack stack,String name,int x,int y,int accent){
+        g.fill(x,y,x+88,y+84,CARD2);g.fill(x,y,x+88,y+3,accent);
+        g.item(stack,x+34,y+13);
+        g.centeredText(font,name,x+44,y+58,WHITE);
+        g.centeredText(font,"MINECRAFT",x+44,y+71,MUTED);
     }
 }
