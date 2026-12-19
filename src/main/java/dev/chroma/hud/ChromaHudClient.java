@@ -22,7 +22,7 @@ public final class ChromaHudClient implements ClientModInitializer {
         openMenuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.chroma_hud.open",
                 InputConstants.Type.KEYBOARD,
-                InputConstants.KEY_RIGHT_SHIFT,
+                InputConstants.KEY_RSHIFT,
                 CATEGORY
         ));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
