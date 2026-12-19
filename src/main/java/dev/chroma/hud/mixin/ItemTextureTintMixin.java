@@ -20,8 +20,11 @@ public abstract class ItemTextureTintMixin {
     private void chromaHud$tintItemSprite(CallbackInfo ci) {
         if (!"minecraft".equals(name.getNamespace())) return;
         String path = name.getPath();
-        if (!path.startsWith("item/")) return;
-        if (!ChromaConfig.isRecolorEnabled(path.substring(5))) return;
+        String sprite;
+        if (path.startsWith("item/")) sprite = path.substring(5);
+        else if (path.equals("entity/shield_base") || path.equals("entity/shield_base_nopattern")) sprite = path;
+        else return;
+        if (!ChromaConfig.isRecolorEnabled(sprite)) return;
 
         int tint = ChromaConfig.displayColor();
         int tr = (tint >> 16) & 255, tg = (tint >> 8) & 255, tb = tint & 255;
