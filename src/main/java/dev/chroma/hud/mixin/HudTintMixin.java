@@ -25,7 +25,7 @@ public abstract class HudTintMixin {
         ),
         require = 0
     )
-    private void chromaHud$tintStatusSprites(GuiGraphicsExtractor graphics, RenderPipeline pipeline,
+    private static void chromaHud$tintStatusSprites(GuiGraphicsExtractor graphics, RenderPipeline pipeline,
                                               Identifier sprite, int x, int y, int width, int height) {
         if (!ChromaConfig.showHud()) {
             graphics.blitSprite(pipeline, sprite, x, y, width, height);
