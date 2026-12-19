@@ -1,4 +1,4 @@
 {
-  "key.chroma_hud.cycle_theme": "CHROMA HUD: Cycle color theme",
-  "key.chroma_hud.toggle_hud": "CHROMA HUD: Toggle HUD visibility"
+  "key.chroma_hud.open": "Open CHROMA HUD settings",
+  "key.category.chroma_hud.main": "CHROMA HUD"
 }
