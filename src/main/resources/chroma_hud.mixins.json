@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "dev.chroma.hud.mixin",
-  "compatibilityLevel": "JAVA_25",
-  "client": ["MinecraftClientMixin"],
-  "injectors": {"defaultRequire": 1}
-}
