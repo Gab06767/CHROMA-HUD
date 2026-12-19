@@ -80,6 +80,7 @@ public final class ChromaConfig {
         Minecraft client = Minecraft.getInstance();
         if (client != null) client.reloadResourcePacks();
     }
-\n    public static String critSound(){return critSound;}
+
+    public static String critSound(){return critSound;}
     public static void cycleCritSound(){String[] a={"CLASSIC","ORBITAL","SOFT","OFF"};int i=0;for(int n=0;n<a.length;n++)if(a[n].equals(critSound))i=n;critSound=a[(i+1)%a.length];save();}
 }
