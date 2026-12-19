@@ -48,6 +48,6 @@ public final class ChromaConfig {
     public static void setTheme(ChromaTheme value) { theme = value; save(); }
     public static boolean softColors() { return softColors; }
     public static void setSoftColors(boolean value) { softColors = value; save(); }
-    public static boolean showHud() { return showHud; }
+    public static int displayColor() {\n        int color = theme.accent();\n        if (!softColors) return color;\n        int a = (color >> 24) & 255, r = (color >> 16) & 255, g = (color >> 8) & 255, b = color & 255;\n        r = (r + 255) / 2; g = (g + 255) / 2; b = (b + 255) / 2;\n        return (a << 24) | (r << 16) | (g << 8) | b;\n    }\n\n    public static boolean showHud() { return showHud; }
     public static void setShowHud(boolean value) { showHud = value; save(); }
 }
