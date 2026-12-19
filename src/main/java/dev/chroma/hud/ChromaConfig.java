@@ -5,6 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.Minecraft;
 
 public final class ChromaConfig {
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("chroma-hud.properties");
@@ -45,7 +46,7 @@ public final class ChromaConfig {
         try { Files.createDirectories(FILE.getParent()); try (var out = Files.newOutputStream(FILE)) { p.store(out, "CHROMA HUD 2.0 settings"); } }
         catch (IOException e) { ChromaHudClient.LOGGER.error("Could not save CHROMA HUD config", e); }
     }
-    public static ChromaTheme theme(){return theme;} public static void setTheme(ChromaTheme v){theme=v;save();}
+    public static ChromaTheme theme(){return theme;} public static void setTheme(ChromaTheme v){theme=v;save();refreshItemTextures();}
     public static boolean softColors(){return softColors;} public static void setSoftColors(boolean v){softColors=v;save();}
     public static boolean showHud(){return showHud;} public static void setShowHud(boolean v){showHud=v;save();}
     public static int displayColor(){
@@ -53,13 +54,32 @@ public final class ChromaConfig {
         int a=c>>>24,r=(c>>>16)&255,g=(c>>>8)&255,b=c&255;
         return (a<<24)|(((r+255)/2)<<16)|(((g+255)/2)<<8)|((b+255)/2);
     }
-    public static boolean apples(){return apples;} public static void setApples(boolean v){apples=v;save();}
-    public static boolean totems(){return totems;} public static void setTotems(boolean v){totems=v;save();}
-    public static boolean crystals(){return crystals;} public static void setCrystals(boolean v){crystals=v;save();}
-    public static boolean pearls(){return pearls;} public static void setPearls(boolean v){pearls=v;save();}
-    public static boolean shields(){return shields;} public static void setShields(boolean v){shields=v;save();}
-    public static boolean bows(){return bows;} public static void setBows(boolean v){bows=v;save();}
+    public static boolean apples(){return apples;} public static void setApples(boolean v){apples=v;save();refreshItemTextures();}
+    public static boolean totems(){return totems;} public static void setTotems(boolean v){totems=v;save();refreshItemTextures();}
+    public static boolean crystals(){return crystals;} public static void setCrystals(boolean v){crystals=v;save();refreshItemTextures();}
+    public static boolean pearls(){return pearls;} public static void setPearls(boolean v){pearls=v;save();refreshItemTextures();}
+    public static boolean shields(){return shields;} public static void setShields(boolean v){shields=v;save();refreshItemTextures();}
+    public static boolean bows(){return bows;} public static void setBows(boolean v){bows=v;save();refreshItemTextures();}
     public static boolean statusBars(){return statusBars;} public static void setStatusBars(boolean v){statusBars=v;save();}
-    public static String critSound(){return critSound;}
+
+    public static boolean isRecolorEnabled(String sprite) {
+        return switch (sprite) {
+            case "golden_apple", "enchanted_golden_apple" -> apples;
+            case "totem_of_undying" -> totems;
+            case "end_crystal" -> crystals;
+            case "ender_pearl" -> pearls;
+            case "shield" -> shields;
+            case "bow", "bow_pulling_0", "bow_pulling_1", "bow_pulling_2",
+                 "crossbow", "crossbow_standby", "crossbow_pulling_0",
+                 "crossbow_pulling_1", "crossbow_pulling_2", "arrow", "spectral_arrow" -> bows;
+            default -> false;
+        };
+    }
+
+    private static void refreshItemTextures() {
+        Minecraft client = Minecraft.getInstance();
+        if (client != null) client.reloadResourcePacks();
+    }
+\n    public static String critSound(){return critSound;}
     public static void cycleCritSound(){String[] a={"CLASSIC","ORBITAL","SOFT","OFF"};int i=0;for(int n=0;n<a.length;n++)if(a[n].equals(critSound))i=n;critSound=a[(i+1)%a.length];save();}
 }
