@@ -4,15 +4,22 @@
   "version": "${version}",
   "name": "CHROMA HUD",
   "description": "A lightweight, themeable PvP HUD and visual customization mod.",
-  "authors": ["CHROMA HUD"],
-  "contact": { "sources": "https://github.com/Gab06767/CHROMA-HUD" },
+  "authors": [
+    "CHROMA HUD"
+  ],
+  "contact": {
+    "sources": "https://github.com/Gab06767/CHROMA-HUD"
+  },
   "license": "MIT",
   "environment": "client",
-  "entrypoints": { "client": ["dev.chroma.hud.ChromaHudClient"] },
+  "entrypoints": {
+    "client": [
+      "dev.chroma.hud.ChromaHudClient"
+    ]
+  },
   "depends": {
     "fabricloader": ">=0.19.5",
     "minecraft": "~26.3",
-    "java": ">=25",
-    "fabric-api": "*"
+    "java": ">=25"
   }
 }
