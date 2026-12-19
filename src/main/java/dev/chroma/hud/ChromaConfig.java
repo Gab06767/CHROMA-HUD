@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
-
 import net.fabricmc.loader.api.FabricLoader;
 
 public final class ChromaConfig {
@@ -48,6 +47,20 @@ public final class ChromaConfig {
     public static void setTheme(ChromaTheme value) { theme = value; save(); }
     public static boolean softColors() { return softColors; }
     public static void setSoftColors(boolean value) { softColors = value; save(); }
-    public static int displayColor() {\n        int color = theme.accent();\n        if (!softColors) return color;\n        int a = (color >> 24) & 255, r = (color >> 16) & 255, g = (color >> 8) & 255, b = color & 255;\n        r = (r + 255) / 2; g = (g + 255) / 2; b = (b + 255) / 2;\n        return (a << 24) | (r << 16) | (g << 8) | b;\n    }\n\n    public static boolean showHud() { return showHud; }
+
+    public static int displayColor() {
+        int color = theme.accent();
+        if (!softColors) return color;
+        int a = (color >>> 24) & 255;
+        int r = (color >>> 16) & 255;
+        int g = (color >>> 8) & 255;
+        int b = color & 255;
+        r = (r + 255) / 2;
+        g = (g + 255) / 2;
+        b = (b + 255) / 2;
+        return (a << 24) | (r << 16) | (g << 8) | b;
+    }
+
+    public static boolean showHud() { return showHud; }
     public static void setShowHud(boolean value) { showHud = value; save(); }
 }
