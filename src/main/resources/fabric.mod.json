@@ -12,6 +12,7 @@
   },
   "license": "MIT",
   "environment": "client",
+  "mixins": ["chroma_hud.mixins.json"],
   "entrypoints": {
     "client": [
       "dev.chroma.hud.ChromaHudClient"
