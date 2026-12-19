@@ -1,6 +1,6 @@
 package dev.chroma.hud.mixin;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import dev.chroma.hud.ChromaConfig;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Gui;
