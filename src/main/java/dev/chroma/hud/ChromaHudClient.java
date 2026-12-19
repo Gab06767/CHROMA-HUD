@@ -11,6 +11,6 @@ public final class ChromaHudClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ChromaConfig.load();
-        LOGGER.info("CHROMA HUD loaded. Active theme: {}", ChromaConfig.theme().displayName());
+        LOGGER.info("CHROMA HUD ready. Press RIGHT SHIFT to open settings.");
     }
 }
