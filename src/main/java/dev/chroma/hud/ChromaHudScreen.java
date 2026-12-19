@@ -27,7 +27,7 @@ public final class ChromaHudScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal("HUD: "+(ChromaConfig.showHud()?"ACTIVADO":"DESACTIVADO")),b->{ChromaConfig.setShowHud(!ChromaConfig.showHud());b.setMessage(Component.literal("HUD: "+(ChromaConfig.showHud()?"ACTIVADO":"DESACTIVADO")));}).bounds(left+24,top+380,side-42,26).build());
         addRenderableWidget(Button.builder(Component.literal("CERRAR"),b->onClose()).bounds(this.width/2-55,top+416,110,24).build());
     }
-    private static Component toggle(String name,boolean on){return Component.literal(name+"     "+(on?"● ACTIVADO":"○ DESACTIVADO"));}
+    private static int contentCenter(int width,int side){ return (width-side-44)/2; }\n    private static Component toggle(String name,boolean on){return Component.literal(name+"     "+(on?"● ACTIVADO":"○ DESACTIVADO"));}
     private static String soundName(){return switch(ChromaConfig.critSound()){case "ORBITAL"->"Orbital";case "SOFT"->"Suave";case "OFF"->"Desactivado";default->"Clásico";};}
 
     @Override public void extractRenderState(GuiGraphicsExtractor g,int mouseX,int mouseY,float partialTick){
@@ -43,9 +43,9 @@ public final class ChromaHudScreen extends Screen {
         g.centeredText(font,Component.literal("ELEMENTOS PvP"),x+side/2+11,y+122,WHITE);
         g.centeredText(font,Component.literal("SONIDO"),x+side/2+11,y+334,MUTED);
         int rx=x+side+32;
-        g.drawString(font,Component.literal("APARIENCIA"),rx,y+27,ChromaConfig.displayColor());
-        g.drawString(font,Component.literal("Elige un tema y ajusta su intensidad."),rx,y+53,MUTED);
-        g.drawString(font,Component.literal("OBJETOS — VISTA PREVIA"),rx,y+158,ChromaConfig.displayColor());
+        g.centeredText(font,Component.literal("APARIENCIA"),rx+contentCenter(w,side),y+27,ChromaConfig.displayColor());
+        g.centeredText(font,Component.literal("Elige un tema y ajusta su intensidad."),rx+contentCenter(w,side),y+53,MUTED);
+        g.centeredText(font,Component.literal("OBJETOS — VISTA PREVIA"),rx+contentCenter(w,side),y+158,ChromaConfig.displayColor());
         String[] names={"MANZANA","TÓTEM","CRISTAL","PERLA"};
         int[] colors={0xFFFFB33D,0xFFFFD75E,0xFFB88CFF,0xFFB8E9FF};
         int gap=8, cardW=(w-side-66-gap*3)/4, cy=y+184;
@@ -58,8 +58,8 @@ public final class ChromaHudScreen extends Screen {
             g.centeredText(font,Component.literal(names[i]),cx+cardW/2,cy+62,WHITE);
             g.centeredText(font,Component.literal("PREVIEW"),cx+cardW/2,cy+82,MUTED);
         }
-        g.drawString(font,Component.literal("Activa o desactiva cada objeto por separado."),rx,y+310,MUTED);
-        g.drawString(font,Component.literal("SONIDO DE CRÍTICO"),rx,y+338,ChromaConfig.displayColor());
+        g.centeredText(font,Component.literal("Activa o desactiva cada objeto por separado."),rx+contentCenter(w,side),y+310,MUTED);
+        g.centeredText(font,Component.literal("SONIDO DE CRÍTICO"),rx+contentCenter(w,side),y+338,ChromaConfig.displayColor());
         g.centeredText(font,Component.literal("CHROMA HUD  •  Fabric 1.21+  •  Right Shift"),this.width/2,y+436,MUTED);
     }
 }
