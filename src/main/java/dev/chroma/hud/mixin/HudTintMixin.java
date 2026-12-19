@@ -46,11 +46,10 @@ public abstract class HudTintMixin {
                                         DeltaTracker deltaTracker, Player player,
                                         ItemStack stack, int seed, CallbackInfo ci) {
         if (!ChromaConfig.showHud() || stack.isEmpty()) return;
-        boolean pvpItem = stack.is(Items.END_CRYSTAL)
-                || stack.is(Items.TOTEM_OF_UNDYING)
-                || stack.is(Items.GOLDEN_APPLE)
-                || stack.is(Items.ENCHANTED_GOLDEN_APPLE)
-                || stack.is(Items.ENDER_PEARL)
+        boolean pvpItem = (ChromaConfig.crystals() && stack.is(Items.END_CRYSTAL))
+                || (ChromaConfig.totems() && stack.is(Items.TOTEM_OF_UNDYING))
+                || (ChromaConfig.apples() && (stack.is(Items.GOLDEN_APPLE) || stack.is(Items.ENCHANTED_GOLDEN_APPLE)))
+                || (ChromaConfig.pearls() && stack.is(Items.ENDER_PEARL))
                 || stack.is(Items.SHIELD)
                 || stack.is(Items.BOW)
                 || stack.is(Items.CROSSBOW)
