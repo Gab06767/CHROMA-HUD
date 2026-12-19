@@ -27,7 +27,8 @@ public final class ChromaHudScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal("HUD: "+(ChromaConfig.showHud()?"ACTIVADO":"DESACTIVADO")),b->{ChromaConfig.setShowHud(!ChromaConfig.showHud());b.setMessage(Component.literal("HUD: "+(ChromaConfig.showHud()?"ACTIVADO":"DESACTIVADO")));}).bounds(left+24,top+380,side-42,26).build());
         addRenderableWidget(Button.builder(Component.literal("CERRAR"),b->onClose()).bounds(this.width/2-55,top+416,110,24).build());
     }
-    private static int contentCenter(int width,int side){ return (width-side-44)/2; }\n    private static Component toggle(String name,boolean on){return Component.literal(name+"     "+(on?"● ACTIVADO":"○ DESACTIVADO"));}
+    private static int contentCenter(int width,int side){ return (width-side-44)/2; }
+    private static Component toggle(String name,boolean on){return Component.literal(name+"     "+(on?"● ACTIVADO":"○ DESACTIVADO"));}
     private static String soundName(){return switch(ChromaConfig.critSound()){case "ORBITAL"->"Orbital";case "SOFT"->"Suave";case "OFF"->"Desactivado";default->"Clásico";};}
 
     @Override public void extractRenderState(GuiGraphicsExtractor g,int mouseX,int mouseY,float partialTick){
