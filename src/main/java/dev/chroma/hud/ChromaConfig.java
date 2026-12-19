@@ -68,7 +68,7 @@ public final class ChromaConfig {
             case "totem_of_undying" -> totems;
             case "end_crystal" -> crystals;
             case "ender_pearl" -> pearls;
-            case "shield" -> shields;
+            case "shield", "shield_base", "shield_base_nopattern", "entity/shield_base", "entity/shield_base_nopattern" -> shields;
             case "bow", "bow_pulling_0", "bow_pulling_1", "bow_pulling_2",
                  "crossbow", "crossbow_standby", "crossbow_pulling_0",
                  "crossbow_pulling_1", "crossbow_pulling_2", "arrow", "spectral_arrow" -> bows;
