@@ -7,7 +7,7 @@
   "authors": ["CHROMA HUD"],
   "contact": {"sources": "https://github.com/Gab06767/CHROMA-HUD"},
   "license": "MIT",
-  "environment": "client",
+  "environment": "client",\n  "mixins": ["chroma_hud.mixins.json"],
   "entrypoints": {"client": ["dev.chroma.hud.ChromaHudClient"]},
   "depends": {
     "fabricloader": ">=0.19.5",
