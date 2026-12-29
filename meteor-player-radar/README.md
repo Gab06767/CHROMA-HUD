@@ -6,7 +6,7 @@ Client-side Meteor addon for Minecraft Java 26.3 / Fabric.
 
 ### Player Radar -> Activity Scanner
 
-The scanner inspects chunk data that the server sends to this client and highlights chunks whose block-state palette contains entries not represented in the decoded section.
+The scanner inspects chunk data that the server sends to this client and highlights chunks whose block-state palette contains entries not represented in the decoded section. On Minecraft 26.3, the palette is read through a guarded reflective compatibility helper because the container's internal data accessor is no longer public.
 
 This is an **indirect activity signal**, not a player position:
 - It does not identify a player or associate a signal with a username.
