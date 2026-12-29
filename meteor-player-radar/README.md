@@ -30,7 +30,7 @@ Meteor already exposes its own GUI scale setting. Open the ClickGUI (Right Shift
 
 ## Build
 
-Requires JDK 25 and Gradle 9.8+.
+Requires JDK 25 and Gradle 9.8+. Minecraft 26.3 uses Loom's non-remapping dependency configurations.
 
 From this directory run gradle build. The JAR is produced in build/libs.
 
