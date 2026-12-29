@@ -1,0 +1,35 @@
+name: Build PLAYER RADAR Meteor Edition 1.0.0
+
+on:
+  push:
+    paths:
+      - 'meteor-player-radar/**'
+      - '.github/workflows/build-meteor-player-radar.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: meteor-player-radar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.8.1'
+      - name: Build addon
+        run: gradle build --no-daemon
+      - name: Upload addon JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: PLAYER-RADAR-METEOR-1.0.0
+          path: meteor-player-radar/build/libs/*.jar
+          if-no-files-found: error
