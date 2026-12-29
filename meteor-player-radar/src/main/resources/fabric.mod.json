@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "player-radar-meteor",
+  "version": "${version}",
+  "name": "PLAYER RADAR",
+  "description": "Meteor addon for observed-player tracking, local history and compact radar HUD.",
+  "authors": ["Gab06767"],
+  "contact": {
+    "sources": "https://github.com/Gab06767/CHROMA-HUD/tree/main/meteor-player-radar"
+  },
+  "environment": "client",
+  "entrypoints": {
+    "meteor": ["dev.playerradar.meteor.PlayerRadarAddon"]
+  },
+  "custom": {
+    "meteor-client:color": "120,90,220",
+    "modmenu": { "parent": { "id": "meteor-client" } }
+  },
+  "depends": {
+    "java": ">=${jdk_version}",
+    "minecraft": "${minecraft_version}",
+    "meteor-client": "*"
+  }
+}
