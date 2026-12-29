@@ -12,7 +12,7 @@ This is an **indirect activity signal**, not a player position:
 - It does not identify a player or associate a signal with a username.
 - It does not reveal coordinates for chunks the server never sends.
 - It can produce false positives (for example, unusual chunk data, world generation, or server implementation differences).
-- The highlighted box is the affected 16x16 chunk section, not a guaranteed 50–100 block radius around a player.
+- The current implementation is experimental and may not produce signals on every server. The highlighted box is the affected 16x16 chunk section, not a guaranteed 50–100 block radius around a player.
 - The module is not a substitute for server-side player data.
 
 The heuristic is inspired by the public research and implementation of OnlinePlayerActivityDetector in Trouser-Streak. It is intentionally labelled as a signal, not as proof of a player's presence.
