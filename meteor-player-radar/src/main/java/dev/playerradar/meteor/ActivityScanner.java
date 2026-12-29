@@ -152,7 +152,7 @@ public class ActivityScanner extends Module {
                         if (unusualMissingEntry) {
                             ChunkPos pos = new ChunkPos(chunkX, chunkZ);
                             BlockPos center = new BlockPos(pos.getMiddleBlockX(), sectionY + 8, pos.getMiddleBlockZ());
-                            signals.put(ChunkPos.asLong(chunkX, chunkZ) ^ ((long) sectionIndex << 48), new Signal(center, System.currentTimeMillis()));
+                            signals.put(((((long) chunkX) & 0xffffffffL) | (((long) chunkZ) << 32)) ^ ((long) sectionIndex << 48), new Signal(center, System.currentTimeMillis()));
                         }
                     }
                 }
