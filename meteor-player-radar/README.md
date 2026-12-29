@@ -40,4 +40,4 @@ From this directory run gradle build. The JAR is produced in build/libs.
 - Loader: Fabric
 - Client: Meteor Client 26.3 snapshot
 
-The build workflow publishes a test artifact. A successful compile does not prove that the heuristic works on a particular server.
+The build workflow publishes a test artifact. The current source branch is meteor-player-radar. A successful compile does not prove that the heuristic works on a particular server.
