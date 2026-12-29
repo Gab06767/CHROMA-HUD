@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "player_radar_meteor",
+  "version": "${version}",
+  "name": "Player Radar",
+  "description": "Client-side activity-signal scanner for Meteor Client. Signals are not proof of a player's location.",
+  "authors": ["Player Radar"],
+  "contact": {
+    "sources": "https://github.com/Gab06767/CHROMA-HUD/tree/meteor-player-radar/meteor-player-radar"
+  },
+  "environment": "client",
+  "entrypoints": {
+    "meteor": [
+      "dev.playerradar.meteor.PlayerRadarAddon"
+    ]
+  },
+  "depends": {
+    "java": ">=25",
+    "minecraft": "26.3",
+    "meteor-client": "*"
+  }
+}
