@@ -30,13 +30,13 @@ jobs:
           gradle-version: "9.8.1"
 
       - name: Build addon
-        working-directory: meteor-player-radar
+        working-directory: meteor-player-radar/meteor-player-radar
         run: gradle build --no-daemon
 
       - name: Upload addon JAR
         uses: actions/upload-artifact@v4
         with:
           name: PLAYER-RADAR-METEOR-1.0.0
-          path: meteor-player-radar/build/libs/*.jar
+          path: meteor-player-radar/meteor-player-radar/build/libs/*.jar
           if-no-files-found: error
           retention-days: 30
