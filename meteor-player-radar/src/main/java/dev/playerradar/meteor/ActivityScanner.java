@@ -8,10 +8,9 @@ import meteordevelopment.meteorclient.settings.BoolSetting;
 import meteordevelopment.meteorclient.settings.ColorSetting;
 import meteordevelopment.meteorclient.settings.IntSetting;
 import meteordevelopment.meteorclient.settings.Setting;
-import meteordevelopment.meteorclient.settings.SettingColor;
+import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import meteordevelopment.meteorclient.settings.SettingGroup;
 import meteordevelopment.meteorclient.systems.modules.Module;
-import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
@@ -22,6 +21,10 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.LinearPalette;
 import net.minecraft.world.level.chunk.Palette;
+import net.minecraft.world.level.chunk.PalettedContainer;
+
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import net.minecraft.world.phys.AABB;
 
 import java.util.ArrayDeque;
@@ -126,7 +129,7 @@ public class ActivityScanner extends Module {
             for (int sectionIndex = 0; sectionIndex < sections.length; sectionIndex++) {
                 LevelChunkSection section = sections[sectionIndex];
                 var states = section.getStates();
-                Palette<BlockState> palette = states.data.palette();
+                Palette<BlockState> palette = getPalette(states);
 
                 if (palette instanceof LinearPalette<BlockState>) {
                     Set<BlockState> present = new HashSet<>();
@@ -149,7 +152,7 @@ public class ActivityScanner extends Module {
                         if (unusualMissingEntry) {
                             ChunkPos pos = new ChunkPos(chunkX, chunkZ);
                             BlockPos center = new BlockPos(pos.getMiddleBlockX(), sectionY + 8, pos.getMiddleBlockZ());
-                            signals.put(pos.toLong() ^ ((long) sectionIndex << 48), new Signal(center, System.currentTimeMillis()));
+                            signals.put(ChunkPos.asLong(chunkX, chunkZ) ^ ((long) sectionIndex << 48), new Signal(center, System.currentTimeMillis()));
                         }
                     }
                 }
@@ -158,6 +161,17 @@ public class ActivityScanner extends Module {
         } catch (Throwable ignored) {
             // Chunk packet parsing is version-sensitive; skip unavailable packet data.
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private Palette<BlockState> getPalette(PalettedContainer<BlockState> container) throws ReflectiveOperationException {
+        Field dataField = PalettedContainer.class.getDeclaredField("data");
+        dataField.setAccessible(true);
+        Object data = dataField.get(container);
+
+        Method paletteMethod = data.getClass().getDeclaredMethod("palette");
+        paletteMethod.setAccessible(true);
+        return (Palette<BlockState>) paletteMethod.invoke(data);
     }
 
     private boolean isCommonTerrain(BlockState state) {
