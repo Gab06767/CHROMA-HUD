@@ -37,9 +37,9 @@ final class HistoryStore {
         UUID id = player.getUUID();
         String prefix = "player." + id + ".";
         DATA.setProperty(prefix + "name", player.getName().getString());
-        DATA.setProperty(prefix + "x", Double.toString(player.getX()));
-        DATA.setProperty(prefix + "y", Double.toString(player.getY()));
-        DATA.setProperty(prefix + "z", Double.toString(player.getZ()));
+        DATA.setProperty(prefix + "x", Integer.toString((int) Math.floor(player.getX())));
+        DATA.setProperty(prefix + "y", Integer.toString((int) Math.floor(player.getY())));
+        DATA.setProperty(prefix + "z", Integer.toString((int) Math.floor(player.getZ())));
         DATA.setProperty(prefix + "dimension", dimension);
         DATA.setProperty(prefix + "seen", Long.toString(System.currentTimeMillis()));
         dirty = true;
@@ -56,8 +56,7 @@ final class HistoryStore {
             try {
                 UUID uuid = UUID.fromString(prefix.substring("player.".length(), prefix.length() - 1));
                 matches.add(new TrackedPlayer(
-                        uuid,
-                        storedName,
+                        uuid, storedName,
                         Double.parseDouble(DATA.getProperty(prefix + "x")),
                         Double.parseDouble(DATA.getProperty(prefix + "y")),
                         Double.parseDouble(DATA.getProperty(prefix + "z")),
@@ -83,7 +82,7 @@ final class HistoryStore {
         try {
             Files.createDirectories(FILE.getParent());
             try (OutputStream output = Files.newOutputStream(FILE)) {
-                DATA.store(output, "PLAYER RADAR local last-seen history. Coordinates are observations, not live server data.");
+                DATA.store(output, "PLAYER RADAR local last-seen history. Integer block coordinates are observations, not live server data.");
             }
             dirty = false;
         } catch (IOException exception) {
@@ -92,6 +91,7 @@ final class HistoryStore {
     }
 
     static String formatCoordinates(TrackedPlayer player) {
-        return String.format(Locale.ROOT, "X %.1f  Y %.1f  Z %.1f", player.x(), player.y(), player.z());
+        return String.format(Locale.ROOT, "X %d  Y %d  Z %d",
+                (int) Math.floor(player.x()), (int) Math.floor(player.y()), (int) Math.floor(player.z()));
     }
 }
