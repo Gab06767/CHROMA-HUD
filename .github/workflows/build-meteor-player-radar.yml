@@ -5,6 +5,11 @@ on:
     paths:
       - 'meteor-player-radar/**'
       - '.github/workflows/build-meteor-player-radar.yml'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "meteor-player-radar/**"
+      - ".github/workflows/build-meteor-player-radar.yml"
   workflow_dispatch:
 
 permissions:
