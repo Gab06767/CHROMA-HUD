@@ -23,8 +23,4 @@ public class PlayerRadarAddon extends MeteorAddon {
         return "dev.playerradar.meteor";
     }
 
-    @Override
-    public String getName() {
-        return "Player Radar";
-    }
 }
