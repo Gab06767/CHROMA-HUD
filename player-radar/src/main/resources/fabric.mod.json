@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "player_radar",
+  "version": "${version}",
+  "name": "PLAYER RADAR",
+  "description": "Client-side player position observer and local last-seen history. It only records coordinates actually sent to this client.",
+  "authors": ["OpenAI"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.playerradar.PlayerRadarClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
